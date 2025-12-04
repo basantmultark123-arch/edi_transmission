@@ -1,0 +1,345 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2025-11-29 09:16:55.254900",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "meta_section",
+  "codeco_out_id",
+  "date",
+  "outbound_manifest",
+  "customer",
+  "movement",
+  "column_break_meta_1",
+  "naming_series",
+  "without_outbound",
+  "time",
+  "shipping_line",
+  "container_section",
+  "container",
+  "container_size",
+  "container_type",
+  "status",
+  "container_loading",
+  "booking_no",
+  "column_break_container_1",
+  "consignee",
+  "voyage",
+  "vessel",
+  "shipper",
+  "vehicle_section",
+  "vehicle_owner",
+  "our_vehicle",
+  "transporter",
+  "truck_no",
+  "column_break_vehicle_1",
+  "driver",
+  "t_driver",
+  "driver_name",
+  "driver_mobile_no",
+  "driver_iqama_no",
+  "damage_section",
+  "damage_id",
+  "damage_type",
+  "damage_yes",
+  "damage_remark",
+  "other_section",
+  "remark",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "meta_section",
+   "fieldtype": "Section Break",
+   "label": "Meta & Outbound Reference"
+  },
+  {
+   "description": "Internal reference / sequence for this CODECO OUT record.",
+   "fieldname": "codeco_out_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "ID"
+  },
+  {
+   "description": "Gate-out date used for EDI event timestamp.",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "in_standard_filter": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "description": "Outbound manifest reference number as plain text.",
+   "fieldname": "outbound_manifest",
+   "fieldtype": "Data",
+   "label": "Outbound Manifest"
+  },
+  {
+   "description": "Customer name / code for reporting and grouping.",
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Customer"
+  },
+  {
+   "description": "Logical movement type used later in BGM/EQD mapping.",
+   "fieldname": "movement",
+   "fieldtype": "Data",
+   "label": "Movement"
+  },
+  {
+   "fieldname": "column_break_meta_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CODECO-OUT-.YY.-.#####",
+   "description": "Series used for outbound CODECO identification.",
+   "fieldname": "naming_series",
+   "fieldtype": "Data",
+   "label": "Naming Series"
+  },
+  {
+   "default": "0",
+   "description": "Tick if this gate-out is created without an outbound manifest.",
+   "fieldname": "without_outbound",
+   "fieldtype": "Check",
+   "label": "Without Outbound"
+  },
+  {
+   "description": "Gate-out time \u2013 will be merged with Date for DTM+7.",
+   "fieldname": "time",
+   "fieldtype": "Time",
+   "label": "Time"
+  },
+  {
+   "description": "Plain text shipping line code, e.g. WHL / CTR / MSC.",
+   "fieldname": "shipping_line",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Shipping Line"
+  },
+  {
+   "fieldname": "container_section",
+   "fieldtype": "Section Break",
+   "label": "Container & Booking"
+  },
+  {
+   "description": "Exact container number printed in EQD+CN segment.",
+   "fieldname": "container",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Container Number",
+   "reqd": 1
+  },
+  {
+   "description": "Nominal container length, used in size/type mapping.",
+   "fieldname": "container_size",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Container Size",
+   "options": "20\n40\n45"
+  },
+  {
+   "description": "Type text (e.g. GP, HC, RF) \u2013 later mapped into 22G1:102:5 etc.",
+   "fieldname": "container_type",
+   "fieldtype": "Data",
+   "label": "Container Type"
+  },
+  {
+   "default": "Out",
+   "description": "Logical direction \u2013 for CODECO OUT this will usually be 'Out'.",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Out\nIn"
+  },
+  {
+   "description": "Empty / Full status used to decide EQD status and movement.",
+   "fieldname": "container_loading",
+   "fieldtype": "Select",
+   "label": "Container Loading",
+   "options": "Empty\nFull"
+  },
+  {
+   "description": "Booking number used in RFF+BN segment.",
+   "fieldname": "booking_no",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Booking No"
+  },
+  {
+   "fieldname": "column_break_container_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Consignee name / text if required by line.",
+   "fieldname": "consignee",
+   "fieldtype": "Data",
+   "label": "Consignee"
+  },
+  {
+   "description": "Voyage reference as plain text.",
+   "fieldname": "voyage",
+   "fieldtype": "Data",
+   "label": "Voyage"
+  },
+  {
+   "description": "Vessel name or short code.",
+   "fieldname": "vessel",
+   "fieldtype": "Data",
+   "label": "Vessel"
+  },
+  {
+   "description": "Shipper / exporter name if needed for reporting.",
+   "fieldname": "shipper",
+   "fieldtype": "Data",
+   "label": "Shipper"
+  },
+  {
+   "fieldname": "vehicle_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle & Driver"
+  },
+  {
+   "default": "Third Party",
+   "description": "Who owns the vehicle used for gate-out.",
+   "fieldname": "vehicle_owner",
+   "fieldtype": "Select",
+   "label": "Vehicle Owner",
+   "options": "\nSelf\nThird Party"
+  },
+  {
+   "description": "Internal vehicle identifier / description when owner is Self.",
+   "fieldname": "our_vehicle",
+   "fieldtype": "Data",
+   "label": "Our Vehicle"
+  },
+  {
+   "description": "Third party transporter name as free text.",
+   "fieldname": "transporter",
+   "fieldtype": "Data",
+   "label": "Transporter"
+  },
+  {
+   "description": "Truck registration number.",
+   "fieldname": "truck_no",
+   "fieldtype": "Data",
+   "label": "Truck No"
+  },
+  {
+   "fieldname": "column_break_vehicle_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Own driver name / identifier.",
+   "fieldname": "driver",
+   "fieldtype": "Data",
+   "label": "Driver"
+  },
+  {
+   "description": "Third party driver name / code.",
+   "fieldname": "t_driver",
+   "fieldtype": "Data",
+   "label": "Driver (Third Party)"
+  },
+  {
+   "description": "Display name for the driver if needed separately.",
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name"
+  },
+  {
+   "description": "Contact number \u2013 stored as plain text (no validation).",
+   "fieldname": "driver_mobile_no",
+   "fieldtype": "Data",
+   "label": "Driver Mobile No"
+  },
+  {
+   "description": "Iqama / ID reference for the driver.",
+   "fieldname": "driver_iqama_no",
+   "fieldtype": "Data",
+   "label": "Driver Iqama No"
+  },
+  {
+   "fieldname": "damage_section",
+   "fieldtype": "Section Break",
+   "label": "Damage Details"
+  },
+  {
+   "description": "Optional internal ID/index for damage record.",
+   "fieldname": "damage_id",
+   "fieldtype": "Data",
+   "label": "ID (Damage Details)"
+  },
+  {
+   "description": "Type of damage (e.g. dent, rust, hole).",
+   "fieldname": "damage_type",
+   "fieldtype": "Data",
+   "label": "Type (Damage Details)"
+  },
+  {
+   "default": "0",
+   "description": "Tick if damage is confirmed for this container.",
+   "fieldname": "damage_yes",
+   "fieldtype": "Check",
+   "label": "Yes (Damage Details)"
+  },
+  {
+   "description": "Short remark or notes on the observed damage.",
+   "fieldname": "damage_remark",
+   "fieldtype": "Small Text",
+   "label": "Remark (Damage Details)"
+  },
+  {
+   "fieldname": "other_section",
+   "fieldtype": "Section Break",
+   "label": "Other Information"
+  },
+  {
+   "description": "Free text notes for operations / EDI team.",
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark"
+  },
+  {
+   "description": "Reference of original document, if this is an amendment.",
+   "fieldname": "amended_from",
+   "fieldtype": "Data",
+   "label": "Amended From",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-02 19:56:27.243915",
+ "modified_by": "Administrator",
+ "module": "Edi File Generation",
+ "name": "CODECO OUT",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

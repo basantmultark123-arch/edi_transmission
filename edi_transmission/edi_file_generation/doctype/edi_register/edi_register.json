@@ -1,0 +1,284 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-25 08:15:13.531256",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "unb__interchange_header_section",
+  "unb_syntax",
+  "unb_datetime",
+  "column_break_wdfl",
+  "unb_sender",
+  "unb_control_ref",
+  "column_break_uejj",
+  "unb_receiver",
+  "unb_app_ref",
+  "unh_message_header_section",
+  "unh_message_ref",
+  "column_break_uspg",
+  "unh_type",
+  "column_break_krtd",
+  "unh_version",
+  "bgm__document_message_section",
+  "bgm_code",
+  "column_break_vfhr",
+  "bgm_ref",
+  "column_break_igss",
+  "bgm_func",
+  "nad_section",
+  "party_id",
+  "column_break_vasf",
+  "code_list_qualifier",
+  "column_break_anld",
+  "code_list_agency",
+  "section_break_vnba",
+  "containers",
+  "cnt_section",
+  "number_of_eqdcontainers",
+  "unt_section",
+  "unt_count",
+  "column_break_wvlb",
+  "message_ref_ii",
+  "unz_section",
+  "number_of_messages",
+  "column_break_khgc",
+  "interchange_control_reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "unb__interchange_header_section",
+   "fieldtype": "Section Break",
+   "label": "UNB  Interchange Header"
+  },
+  {
+   "default": "UNOA:2",
+   "fieldname": "unb_syntax",
+   "fieldtype": "Data",
+   "label": "Interchange Syntax",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unb_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Interchange DateTime"
+  },
+  {
+   "fieldname": "column_break_wdfl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unb_sender",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sender ID"
+  },
+  {
+   "fieldname": "unb_control_ref",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Interchange Ctrl Ref"
+  },
+  {
+   "fieldname": "column_break_uejj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unb_receiver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Receiver ID",
+   "options": "Shipping Line"
+  },
+  {
+   "default": "CODECO",
+   "fieldname": "unb_app_ref",
+   "fieldtype": "Data",
+   "label": "Application Ref",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unh_message_header_section",
+   "fieldtype": "Section Break",
+   "label": "UNH Message Header"
+  },
+  {
+   "fieldname": "unh_message_ref",
+   "fieldtype": "Data",
+   "label": "Message Ref"
+  },
+  {
+   "fieldname": "column_break_uspg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CODECO",
+   "fieldname": "unh_type",
+   "fieldtype": "Data",
+   "label": "Message Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_krtd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "D:95B:UN",
+   "fieldname": "unh_version",
+   "fieldtype": "Data",
+   "label": "Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bgm__document_message_section",
+   "fieldtype": "Section Break",
+   "label": "BGM  Document Message"
+  },
+  {
+   "fieldname": "bgm_code",
+   "fieldtype": "Select",
+   "label": "IN /OUT ",
+   "options": "34\n36"
+  },
+  {
+   "fieldname": "column_break_vfhr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bgm_ref",
+   "fieldtype": "Data",
+   "label": "Document Reference"
+  },
+  {
+   "fieldname": "column_break_igss",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "9",
+   "fieldname": "bgm_func",
+   "fieldtype": "Int",
+   "label": "Function Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nad_section",
+   "fieldtype": "Section Break",
+   "label": "NAD"
+  },
+  {
+   "default": "WHL",
+   "fieldname": "party_id",
+   "fieldtype": "Data",
+   "label": "Party ID"
+  },
+  {
+   "fieldname": "column_break_vasf",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "160",
+   "fieldname": "code_list_qualifier",
+   "fieldtype": "Data",
+   "label": "Code list qualifier"
+  },
+  {
+   "fieldname": "column_break_anld",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "ZZZ",
+   "fieldname": "code_list_agency",
+   "fieldtype": "Data",
+   "label": "Code list agency"
+  },
+  {
+   "fieldname": "section_break_vnba",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "containers",
+   "fieldtype": "Table",
+   "label": "Containers",
+   "options": "Container List"
+  },
+  {
+   "fieldname": "cnt_section",
+   "fieldtype": "Section Break",
+   "label": "CNT"
+  },
+  {
+   "fieldname": "number_of_eqdcontainers",
+   "fieldtype": "Data",
+   "label": "Number of EQD/Containers"
+  },
+  {
+   "fieldname": "unt_section",
+   "fieldtype": "Section Break",
+   "label": "UNT"
+  },
+  {
+   "description": "Segments from UNH to UNT Inclusive Count ",
+   "fieldname": "unt_count",
+   "fieldtype": "Data",
+   "label": "UNT Count "
+  },
+  {
+   "fieldname": "column_break_wvlb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Same as Message reference in UNH",
+   "fieldname": "message_ref_ii",
+   "fieldtype": "Data",
+   "label": "Message Ref II"
+  },
+  {
+   "fieldname": "unz_section",
+   "fieldtype": "Section Break",
+   "label": "UNZ"
+  },
+  {
+   "description": "Number of Messages UNH\u2026UNT",
+   "fieldname": "number_of_messages",
+   "fieldtype": "Data",
+   "label": "Number Of Messages"
+  },
+  {
+   "fieldname": "column_break_khgc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Must match UNB's Interchange Ctrl Ref",
+   "fieldname": "interchange_control_reference",
+   "fieldtype": "Data",
+   "label": "Interchange Control Reference"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-11-20 12:05:32.698118",
+ "modified_by": "Administrator",
+ "module": "Edi File Generation",
+ "name": "EDI Register",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-02 14:10:55.141965",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shipping_line",
+  "sender_id",
+  "receivers_id",
+  "receiver_code",
+  "frequency",
+  "email_id",
+  "column_break_yfov",
+  "last_sync_time",
+  "export",
+  "in",
+  "out",
+  "forced_timings_of_codeco"
+ ],
+ "fields": [
+  {
+   "fieldname": "shipping_line",
+   "fieldtype": "Data",
+   "label": "Shipping Line"
+  },
+  {
+   "default": "SAJED-JED09",
+   "description": "\"SAJED-JED09\"",
+   "fieldname": "sender_id",
+   "fieldtype": "Data",
+   "label": "Senders ID"
+  },
+  {
+   "default": "WHL",
+   "description": "\"WHL\" (shipping line short code)",
+   "fieldname": "receiver_code",
+   "fieldtype": "Data",
+   "label": "Receiver Code"
+  },
+  {
+   "description": "Hours",
+   "fieldname": "frequency",
+   "fieldtype": "Int",
+   "label": "Frequency"
+  },
+  {
+   "fieldname": "email_id",
+   "fieldtype": "Data",
+   "label": "Email ID"
+  },
+  {
+   "fieldname": "column_break_yfov",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_sync_time",
+   "fieldtype": "Datetime",
+   "label": "Last Sync Time"
+  },
+  {
+   "fieldname": "export",
+   "fieldtype": "Select",
+   "label": "Export",
+   "options": "\nExport .EDI\nExport .TXT"
+  },
+  {
+   "default": "0",
+   "fieldname": "in",
+   "fieldtype": "Check",
+   "label": "IN"
+  },
+  {
+   "default": "0",
+   "fieldname": "out",
+   "fieldtype": "Check",
+   "label": "OUT"
+  },
+  {
+   "fieldname": "receivers_id",
+   "fieldtype": "Data",
+   "label": "Receivers Id"
+  },
+  {
+   "fieldname": "forced_timings_of_codeco",
+   "fieldtype": "Datetime",
+   "label": "Forced Timings Of CODECO"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-03 10:06:56.567465",
+ "modified_by": "Administrator",
+ "module": "Edi File Generation",
+ "name": "EDI Setup Registeration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-26 08:30:17.124032",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "eqd_section",
+  "equipment_type",
+  "container_no",
+  "status_code_raw",
+  "column_break_iava",
+  "iso_size_type",
+  "column_break_rlue",
+  "equipment_supplier_code",
+  "full_empty",
+  "ftx_section",
+  "remarks",
+  "dmg_damage_segment_section",
+  "equipment_damage",
+  "rff_section",
+  "booking_no",
+  "dtm_section",
+  "event_datetime",
+  "loc_section",
+  "location_unlocode",
+  "column_break_anme",
+  "location_function",
+  "mea_section",
+  "weight_uom",
+  "mea_qualifier",
+  "column_break_lmzt",
+  "mea_purpose"
+ ],
+ "fields": [
+  {
+   "fieldname": "eqd_section",
+   "fieldtype": "Section Break",
+   "label": "EQD "
+  },
+  {
+   "default": "CN",
+   "fieldname": "equipment_type",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Equipment Type"
+  },
+  {
+   "fieldname": "container_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Container No",
+   "options": "Container",
+   "reqd": 1
+  },
+  {
+   "description": "2 = Export \n<br>\n3 = Import\n<br>\n4 = Transshipment ",
+   "fieldname": "status_code_raw",
+   "fieldtype": "Data",
+   "label": "Status Code (raw)"
+  },
+  {
+   "fieldname": "column_break_iava",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iso_size_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ISO Size",
+   "options": "ISO CODE",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_rlue",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "this field is Mostly Empty",
+   "fieldname": "equipment_supplier_code",
+   "fieldtype": "Data",
+   "label": "Equipment Supplier Code"
+  },
+  {
+   "description": "4 Empty </br>\n5 Full ",
+   "fieldname": "full_empty",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Full/Empty Indicator",
+   "reqd": 1
+  },
+  {
+   "fieldname": "ftx_section",
+   "fieldtype": "Section Break",
+   "label": "FTX",
+   "read_only_depends_on": "REMARKS "
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Data",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "dmg_damage_segment_section",
+   "fieldtype": "Section Break",
+   "label": "DAM (Damage segment.)"
+  },
+  {
+   "description": "1- Damaged\n<br>\n'If the container is perfect then no need to write anything in this field'",
+   "fieldname": "equipment_damage",
+   "fieldtype": "Data",
+   "label": "Equipment Damage"
+  },
+  {
+   "fieldname": "rff_section",
+   "fieldtype": "Section Break",
+   "label": "RFF"
+  },
+  {
+   "description": "RFF not required for when the container is Empty .",
+   "fieldname": "booking_no",
+   "fieldtype": "Data",
+   "label": "Booking No"
+  },
+  {
+   "fieldname": "dtm_section",
+   "fieldtype": "Section Break",
+   "label": "DTM"
+  },
+  {
+   "description": "CCYYMMDDHHMM format.",
+   "fieldname": "event_datetime",
+   "fieldtype": "Datetime",
+   "label": "Event DateTime"
+  },
+  {
+   "fieldname": "loc_section",
+   "fieldtype": "Section Break",
+   "label": "LOC"
+  },
+  {
+   "description": "9 = Operational Port of Loading <br> 11 = Operational Port of Discharge<br> 7 = Place of Delivery<br> 88 = Place of Receipt<br> 165 = Activity Location.",
+   "fieldname": "location_unlocode",
+   "fieldtype": "Data",
+   "label": "Location (UN/LOCODE)"
+  },
+  {
+   "fieldname": "column_break_anme",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "port/location",
+   "fieldname": "location_function",
+   "fieldtype": "Data",
+   "label": "Location Function"
+  },
+  {
+   "fieldname": "mea_section",
+   "fieldtype": "Section Break",
+   "label": "MEA"
+  },
+  {
+   "description": "eg:-KGM",
+   "fieldname": "weight_uom",
+   "fieldtype": "Data",
+   "label": "Weight UOM"
+  },
+  {
+   "default": "VGM",
+   "description": "VGM",
+   "fieldname": "mea_qualifier",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Measured Attribute Code"
+  },
+  {
+   "fieldname": "column_break_lmzt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "eg:- 120.3",
+   "fieldname": "mea_purpose",
+   "fieldtype": "Data",
+   "label": "Measurement Value"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-20 12:06:08.532924",
+ "modified_by": "Administrator",
+ "module": "Edi File Generation",
+ "name": "Container List",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

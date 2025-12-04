@@ -242,3 +242,8 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+doc_events = {
+    "Equipment Interchange IN": {
+        "on_submit": "edi_transmission.edi_file_generation.generate_codeco_in.create_codeco_in"
+    }
+}
