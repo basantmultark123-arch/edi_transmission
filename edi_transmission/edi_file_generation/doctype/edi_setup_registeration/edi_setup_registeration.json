@@ -11,12 +11,21 @@
   "receiver_code",
   "frequency",
   "email_id",
+  "cc_email",
+  "bcc_email",
+  "subject_email",
+  "body_email",
   "column_break_yfov",
   "last_sync_time",
   "export",
   "in",
   "out",
-  "forced_timings_of_codeco"
+  "forced_timings_of_codeco",
+  "section_break_ztgr",
+  "column_break_vppr",
+  "from_last_execution_timing",
+  "column_break_zwju",
+  "to_next_execution_timing"
  ],
  "fields": [
   {
@@ -85,12 +94,54 @@
    "fieldname": "forced_timings_of_codeco",
    "fieldtype": "Datetime",
    "label": "Forced Timings Of CODECO"
+  },
+  {
+   "fieldname": "section_break_ztgr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_zwju",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "to_next_execution_timing",
+   "fieldtype": "Datetime",
+   "label": "To - Next execution Timing"
+  },
+  {
+   "fieldname": "column_break_vppr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_last_execution_timing",
+   "fieldtype": "Datetime",
+   "label": "Last Execution Timing"
+  },
+  {
+   "fieldname": "cc_email",
+   "fieldtype": "Small Text",
+   "label": "CC (Email)"
+  },
+  {
+   "fieldname": "bcc_email",
+   "fieldtype": "Small Text",
+   "label": "BCC (Email)"
+  },
+  {
+   "fieldname": "subject_email",
+   "fieldtype": "Small Text",
+   "label": "Subject (Email)"
+  },
+  {
+   "fieldname": "body_email",
+   "fieldtype": "Small Text",
+   "label": "Body (Email)"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-12-03 10:06:56.567465",
+ "modified": "2025-12-30 07:53:23.750721",
  "modified_by": "Administrator",
  "module": "Edi File Generation",
  "name": "EDI Setup Registeration",
@@ -112,5 +163,6 @@
  "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

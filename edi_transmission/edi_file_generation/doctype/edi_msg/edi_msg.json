@@ -1,465 +1,456 @@
 {
-  "actions": [],
-  "allow_rename": 1,
-  "creation": "2025-11-21 08:50:54.711449",
-  "doctype": "DocType",
-  "engine": "InnoDB",
-  "field_order": [
-    "unb_section",
-    "unb_syntax",
-    "unb_datetime",
-    "column_break_unb_1",
-    "unb_sender",
-    "unb_control_ref",
-    "column_break_unb_2",
-    "unb_receiver",
-    "unb_app_ref",
-
-    "unh_section",
-    "unh_message_ref",
-    "column_break_unh_1",
-    "unh_type",
-    "column_break_unh_2",
-    "unh_version",
-
-    "bgm_section",
-    "bgm_code",
-    "column_break_bgm_1",
-    "bgm_ref",
-    "column_break_bgm_2",
-    "bgm_func",
-
-    "nad_section",
-    "party_id",
-    "column_break_nad_1",
-    "code_list_qualifier",
-    "column_break_nad_2",
-    "code_list_agency",
-
-    "setup_section",
-    "edi_setup",
-    "column_break_setup_1",
-    "shipping_line",
-    "in_out",
-    "movement_type",
-    "column_break_setup_2",
-    "source_doctype",
-    "source_document",
-    "event_datetime",
-
-    "containers_section",
-    "containers",
-
-    "cnt_section",
-    "number_of_eqdcontainers",
-
-    "unt_section",
-    "unt_count",
-    "column_break_unt_1",
-    "message_ref_ii",
-
-    "unz_section",
-    "number_of_messages",
-    "column_break_unz_1",
-    "interchange_control_reference",
-
-    "automation_section",
-    "status",
-    "sync_time",
-    "column_break_auto_1",
-    "edi_file_format",
-    "edi_file_name",
-    "edi_content",
-
-    "email_section",
-    "email_to",
-    "column_break_email_1",
-    "email_status",
-    "email_sent_on",
-    "error_log",
-    "remarks"
-  ],
-  "fields": [
-    {
-      "fieldname": "unb_section",
-      "fieldtype": "Section Break",
-      "label": "UNB  Interchange Header"
-    },
-    {
-      "default": "UNOA:2",
-      "fieldname": "unb_syntax",
-      "fieldtype": "Data",
-      "label": "Interchange Syntax",
-      "read_only": 1
-    },
-    {
-      "fieldname": "unb_datetime",
-      "fieldtype": "Datetime",
-      "in_list_view": 1,
-      "label": "Interchange DateTime"
-    },
-    {
-      "fieldname": "column_break_unb_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "unb_sender",
-      "fieldtype": "Data",
-      "in_list_view": 1,
-      "label": "Sender ID"
-    },
-    {
-      "fieldname": "unb_control_ref",
-      "fieldtype": "Data",
-      "in_list_view": 1,
-      "label": "Interchange Ctrl Ref"
-    },
-    {
-      "fieldname": "column_break_unb_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "unb_receiver",
-      "fieldtype": "Link",
-      "in_list_view": 1,
-      "label": "Receiver ID",
-      "options": "Shipping Line"
-    },
-    {
-      "default": "CODECO",
-      "fieldname": "unb_app_ref",
-      "fieldtype": "Data",
-      "label": "Application Ref",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "unh_section",
-      "fieldtype": "Section Break",
-      "label": "UNH Message Header"
-    },
-    {
-      "fieldname": "unh_message_ref",
-      "fieldtype": "Data",
-      "label": "Message Ref"
-    },
-    {
-      "fieldname": "column_break_unh_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "CODECO",
-      "fieldname": "unh_type",
-      "fieldtype": "Data",
-      "label": "Message Type",
-      "read_only": 1
-    },
-    {
-      "fieldname": "column_break_unh_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "D:95B:UN",
-      "fieldname": "unh_version",
-      "fieldtype": "Data",
-      "label": "Version",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "bgm_section",
-      "fieldtype": "Section Break",
-      "label": "BGM  Document Message"
-    },
-    {
-      "fieldname": "bgm_code",
-      "fieldtype": "Select",
-      "label": "IN / OUT",
-      "options": "34\n36"
-    },
-    {
-      "fieldname": "column_break_bgm_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "bgm_ref",
-      "fieldtype": "Data",
-      "label": "Document Reference"
-    },
-    {
-      "fieldname": "column_break_bgm_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "9",
-      "fieldname": "bgm_func",
-      "fieldtype": "Int",
-      "label": "Function Code",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "nad_section",
-      "fieldtype": "Section Break",
-      "label": "NAD"
-    },
-    {
-      "fieldname": "party_id",
-      "fieldtype": "Data",
-      "label": "Party ID"
-    },
-    {
-      "fieldname": "column_break_nad_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "160",
-      "fieldname": "code_list_qualifier",
-      "fieldtype": "Data",
-      "label": "Code list qualifier"
-    },
-    {
-      "fieldname": "column_break_nad_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "default": "ZZZ",
-      "fieldname": "code_list_agency",
-      "fieldtype": "Data",
-      "label": "Code list agency"
-    },
-
-    {
-      "fieldname": "setup_section",
-      "fieldtype": "Section Break",
-      "label": "Setup & Context"
-    },
-    {
-      "fieldname": "edi_setup",
-      "fieldtype": "Link",
-      "label": "EDI Setup",
-      "options": "EDI Setup Registeration"
-    },
-    {
-      "fieldname": "column_break_setup_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "shipping_line",
-      "fieldtype": "Link",
-      "label": "Shipping Line",
-      "options": "Shipping Line"
-    },
-    {
-      "fieldname": "in_out",
-      "fieldtype": "Select",
-      "label": "IN / OUT",
-      "options": "IN\nOUT"
-    },
-    {
-      "fieldname": "movement_type",
-      "fieldtype": "Select",
-      "label": "Movement Type",
-      "options": "Gate In Empty\nGate Out Empty\nGate In Full\nGate Out Full\nRelease to Shipper\nShuttle to Port"
-    },
-    {
-      "fieldname": "column_break_setup_2",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "source_doctype",
-      "fieldtype": "Data",
-      "label": "Source Doctype",
-      "read_only": 1
-    },
-    {
-      "fieldname": "source_document",
-      "fieldtype": "Data",
-      "label": "Source Document",
-      "read_only": 1
-    },
-    {
-      "fieldname": "event_datetime",
-      "fieldtype": "Datetime",
-      "label": "Event Date & Time"
-    },
-
-    {
-      "fieldname": "containers_section",
-      "fieldtype": "Section Break",
-      "label": "Containers"
-    },
-    {
-      "fieldname": "containers",
-      "fieldtype": "Table",
-      "label": "Containers",
-      "options": "Container List"
-    },
-
-    {
-      "fieldname": "cnt_section",
-      "fieldtype": "Section Break",
-      "label": "CNT"
-    },
-    {
-      "fieldname": "number_of_eqdcontainers",
-      "fieldtype": "Data",
-      "label": "Number of EQD/Containers",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "unt_section",
-      "fieldtype": "Section Break",
-      "label": "UNT"
-    },
-    {
-      "description": "Segments from UNH to UNT Inclusive Count",
-      "fieldname": "unt_count",
-      "fieldtype": "Data",
-      "label": "UNT Count",
-      "read_only": 1
-    },
-    {
-      "fieldname": "column_break_unt_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "description": "Same as Message reference in UNH",
-      "fieldname": "message_ref_ii",
-      "fieldtype": "Data",
-      "label": "Message Ref II"
-    },
-
-    {
-      "fieldname": "unz_section",
-      "fieldtype": "Section Break",
-      "label": "UNZ"
-    },
-    {
-      "description": "Number of Messages UNH…UNT",
-      "fieldname": "number_of_messages",
-      "fieldtype": "Data",
-      "label": "Number Of Messages",
-      "read_only": 1
-    },
-    {
-      "fieldname": "column_break_unz_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "description": "Must match UNB's Interchange Ctrl Ref",
-      "fieldname": "interchange_control_reference",
-      "fieldtype": "Data",
-      "label": "Interchange Control Reference",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "automation_section",
-      "fieldtype": "Section Break",
-      "label": "Automation & Status"
-    },
-    {
-      "fieldname": "status",
-      "fieldtype": "Select",
-      "label": "Status",
-      "options": "Pending\nReady to Generate\nEDI Generated\nEmail Queued\nEmail Sent\nFailed",
-      "default": "Pending"
-    },
-    {
-      "fieldname": "sync_time",
-      "fieldtype": "Datetime",
-      "label": "Sync Time",
-      "read_only": 1
-    },
-    {
-      "fieldname": "column_break_auto_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "edi_file_format",
-      "fieldtype": "Select",
-      "label": "EDI File Format",
-      "options": "EDI\nTXT",
-      "default": "EDI"
-    },
-    {
-      "fieldname": "edi_file_name",
-      "fieldtype": "Data",
-      "label": "EDI File Name",
-      "read_only": 1
-    },
-    {
-      "fieldname": "edi_content",
-      "fieldtype": "Long Text",
-      "label": "EDI Content",
-      "read_only": 1
-    },
-
-    {
-      "fieldname": "email_section",
-      "fieldtype": "Section Break",
-      "label": "Email"
-    },
-    {
-      "fieldname": "email_to",
-      "fieldtype": "Data",
-      "label": "Email To"
-    },
-    {
-      "fieldname": "column_break_email_1",
-      "fieldtype": "Column Break"
-    },
-    {
-      "fieldname": "email_status",
-      "fieldtype": "Select",
-      "label": "Email Status",
-      "options": "Not Applicable\nNot Sent\nQueued\nSent\nFailed",
-      "default": "Not Applicable"
-    },
-    {
-      "fieldname": "email_sent_on",
-      "fieldtype": "Datetime",
-      "label": "Email Sent On",
-      "read_only": 1
-    },
-    {
-      "fieldname": "error_log",
-      "fieldtype": "Small Text",
-      "label": "Error Log",
-      "read_only": 1
-    },
-    {
-      "fieldname": "remarks",
-      "fieldtype": "Small Text",
-      "label": "Remarks"
-    }
-  ],
-  "grid_page_length": 50,
-  "index_web_pages_for_search": 1,
-  "links": [],
-  "modified": "2025-11-21 08:50:54.711449",
-  "modified_by": "Administrator",
-  "module": "Edi File Generation",
-  "name": "EDI MSG",
-  "owner": "Administrator",
-  "permissions": [
-    {
-      "create": 1,
-      "delete": 1,
-      "email": 1,
-      "export": 1,
-      "print": 1,
-      "read": 1,
-      "report": 1,
-      "role": "System Manager",
-      "share": 1,
-      "write": 1
-    }
-  ],
-  "row_format": "Dynamic",
-  "sort_field": "modified",
-  "sort_order": "DESC",
-  "states": []
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-21 09:04:24.249862",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "unb_section",
+  "unb_syntax",
+  "unb_datetime",
+  "column_break_unb_1",
+  "unb_sender",
+  "unb_control_ref",
+  "column_break_unb_2",
+  "unb_receiver",
+  "unb_app_ref",
+  "section_break_hzqd",
+  "movement",
+  "unh_section",
+  "unh_message_ref",
+  "column_break_unh_1",
+  "unh_type",
+  "column_break_unh_2",
+  "unh_version",
+  "bgm_section",
+  "bgm_code",
+  "column_break_bgm_1",
+  "bgm_ref",
+  "column_break_bgm_2",
+  "bgm_func",
+  "nad_section",
+  "party_id",
+  "column_break_nad_1",
+  "code_list_qualifier",
+  "column_break_nad_2",
+  "code_list_agency",
+  "setup_section",
+  "edi_setup",
+  "column_break_setup_1",
+  "shipping_line",
+  "in_out",
+  "movement_type",
+  "column_break_setup_2",
+  "source_doctype",
+  "source_document",
+  "event_datetime",
+  "containers_section",
+  "containers",
+  "cnt_section",
+  "number_of_eqdcontainers",
+  "unt_section",
+  "unt_count",
+  "column_break_unt_1",
+  "message_ref_ii",
+  "unz_section",
+  "number_of_messages",
+  "column_break_unz_1",
+  "interchange_control_reference",
+  "automation_section",
+  "status",
+  "sync_time",
+  "column_break_auto_1",
+  "edi_file_format",
+  "edi_file_name",
+  "edi_content",
+  "email_section",
+  "email_to",
+  "column_break_email_1",
+  "email_status",
+  "email_sent_on",
+  "error_log",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "unb_section",
+   "fieldtype": "Section Break",
+   "label": "UNB  Interchange Header"
+  },
+  {
+   "default": "UNOA:2",
+   "fieldname": "unb_syntax",
+   "fieldtype": "Data",
+   "label": "Interchange Syntax",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unb_datetime",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Interchange DateTime"
+  },
+  {
+   "fieldname": "column_break_unb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unb_sender",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sender ID"
+  },
+  {
+   "fieldname": "unb_control_ref",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Interchange Ctrl Ref"
+  },
+  {
+   "fieldname": "column_break_unb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unb_receiver",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Receiver ID",
+   "options": "Shipping Line"
+  },
+  {
+   "default": "CODECO",
+   "fieldname": "unb_app_ref",
+   "fieldtype": "Data",
+   "label": "Application Ref",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unh_section",
+   "fieldtype": "Section Break",
+   "label": "UNH Message Header"
+  },
+  {
+   "fieldname": "unh_message_ref",
+   "fieldtype": "Data",
+   "label": "Message Ref"
+  },
+  {
+   "fieldname": "column_break_unh_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CODECO",
+   "fieldname": "unh_type",
+   "fieldtype": "Data",
+   "label": "Message Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_unh_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "D:95B:UN",
+   "fieldname": "unh_version",
+   "fieldtype": "Data",
+   "label": "Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bgm_section",
+   "fieldtype": "Section Break",
+   "label": "BGM  Document Message"
+  },
+  {
+   "fieldname": "bgm_code",
+   "fieldtype": "Select",
+   "label": "IN / OUT",
+   "options": "34\n36"
+  },
+  {
+   "fieldname": "column_break_bgm_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bgm_ref",
+   "fieldtype": "Data",
+   "label": "Document Reference"
+  },
+  {
+   "fieldname": "column_break_bgm_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "9",
+   "fieldname": "bgm_func",
+   "fieldtype": "Int",
+   "label": "Function Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nad_section",
+   "fieldtype": "Section Break",
+   "label": "NAD"
+  },
+  {
+   "fieldname": "party_id",
+   "fieldtype": "Data",
+   "label": "Party ID"
+  },
+  {
+   "fieldname": "column_break_nad_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "160",
+   "fieldname": "code_list_qualifier",
+   "fieldtype": "Data",
+   "label": "Code list qualifier"
+  },
+  {
+   "fieldname": "column_break_nad_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "ZZZ",
+   "fieldname": "code_list_agency",
+   "fieldtype": "Data",
+   "label": "Code list agency"
+  },
+  {
+   "fieldname": "setup_section",
+   "fieldtype": "Section Break",
+   "label": "Setup & Context"
+  },
+  {
+   "fieldname": "edi_setup",
+   "fieldtype": "Link",
+   "label": "EDI Setup",
+   "options": "EDI Setup Registeration"
+  },
+  {
+   "fieldname": "column_break_setup_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipping_line",
+   "fieldtype": "Link",
+   "label": "Shipping Line",
+   "options": "Shipping Line"
+  },
+  {
+   "fieldname": "in_out",
+   "fieldtype": "Select",
+   "label": "IN / OUT",
+   "options": "IN\nOUT"
+  },
+  {
+   "fieldname": "movement_type",
+   "fieldtype": "Data",
+   "label": "Movement Type",
+   "options": "\nGate In Empty\nGate Out Empty\nGate In Full\nGate Out Full\nRelease to Shipper\nShuttle to Port"
+  },
+  {
+   "fieldname": "column_break_setup_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "source_doctype",
+   "fieldtype": "Data",
+   "label": "Source Doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Data",
+   "label": "Source Document",
+   "read_only": 1
+  },
+  {
+   "fieldname": "event_datetime",
+   "fieldtype": "Datetime",
+   "label": "Event Date & Time"
+  },
+  {
+   "fieldname": "containers_section",
+   "fieldtype": "Section Break",
+   "label": "Containers"
+  },
+  {
+   "fieldname": "containers",
+   "fieldtype": "Table",
+   "label": "Containers",
+   "options": "Container List"
+  },
+  {
+   "fieldname": "cnt_section",
+   "fieldtype": "Section Break",
+   "label": "CNT"
+  },
+  {
+   "fieldname": "number_of_eqdcontainers",
+   "fieldtype": "Data",
+   "label": "Number of EQD/Containers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unt_section",
+   "fieldtype": "Section Break",
+   "label": "UNT"
+  },
+  {
+   "description": "Segments from UNH to UNT Inclusive Count",
+   "fieldname": "unt_count",
+   "fieldtype": "Data",
+   "label": "UNT Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_unt_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Same as Message reference in UNH",
+   "fieldname": "message_ref_ii",
+   "fieldtype": "Data",
+   "label": "Message Ref II"
+  },
+  {
+   "fieldname": "unz_section",
+   "fieldtype": "Section Break",
+   "label": "UNZ"
+  },
+  {
+   "description": "Number of Messages UNH\u2026UNT",
+   "fieldname": "number_of_messages",
+   "fieldtype": "Data",
+   "label": "Number Of Messages",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_unz_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Must match UNB's Interchange Ctrl Ref",
+   "fieldname": "interchange_control_reference",
+   "fieldtype": "Data",
+   "label": "Interchange Control Reference",
+   "read_only": 1
+  },
+  {
+   "fieldname": "automation_section",
+   "fieldtype": "Section Break",
+   "label": "Automation & Status"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nReady to Generate\nEDI Generated\nEmail Queued\nEmail Sent\nFailed"
+  },
+  {
+   "fieldname": "sync_time",
+   "fieldtype": "Datetime",
+   "label": "Sync Time",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_auto_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "EDI",
+   "fieldname": "edi_file_format",
+   "fieldtype": "Select",
+   "label": "EDI File Format",
+   "options": "EDI\nTXT"
+  },
+  {
+   "fieldname": "edi_file_name",
+   "fieldtype": "Data",
+   "label": "EDI File Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "edi_content",
+   "fieldtype": "Long Text",
+   "label": "EDI Content",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_section",
+   "fieldtype": "Section Break",
+   "label": "Email"
+  },
+  {
+   "fieldname": "email_to",
+   "fieldtype": "Data",
+   "label": "Email To"
+  },
+  {
+   "fieldname": "column_break_email_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Not Applicable",
+   "fieldname": "email_status",
+   "fieldtype": "Select",
+   "label": "Email Status",
+   "options": "Not Applicable\nNot Sent\nQueued\nSent\nFailed"
+  },
+  {
+   "fieldname": "email_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Email Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error_log",
+   "fieldtype": "Small Text",
+   "label": "Error Log",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "section_break_hzqd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "movement",
+   "fieldtype": "Data",
+   "label": "Movement"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-16 13:02:57.123374",
+ "modified_by": "Administrator",
+ "module": "Edi File Generation",
+ "name": "EDI MSG",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
 }
